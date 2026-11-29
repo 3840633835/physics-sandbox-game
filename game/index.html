@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beamworks — Physics Sandbox</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2733; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100vh; }
+  #toolbar { flex: 0 0 auto; }
+  .toolbar { display: flex; align-items: center; gap: 14px; padding: 6px 12px; background: #22303f; color: #e8eef4; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 0.14em; font-size: 17px; color: #ffd94d; white-space: nowrap; }
+  .brand-sub { display: block; font-size: 10px; letter-spacing: 0.2em; color: #9fb2c3; font-weight: 600; }
+  .group { display: flex; align-items: center; gap: 5px; }
+  .group.tools { border-left: 1px solid #3a4c60; border-right: 1px solid #3a4c60; padding: 0 12px; }
+  button { cursor: pointer; border: 1px solid #4a6076; background: #31445a; color: #e8eef4; border-radius: 6px; padding: 6px 9px; font-size: 13px; font-weight: 600; }
+  button:hover { background: #3d556f; }
+  button.active { background: #ffd94d; border-color: #ffd94d; color: #22303f; }
+  .challenge-btn.active { background: #7cc164; border-color: #7cc164; color: #12230e; }
+  .test-btn { background: #e74c3c; border-color: #e74c3c; color: #fff; }
+  .test-btn:hover { background: #f0614f; }
+  .slider-label { font-size: 12px; color: #9fb2c3; font-weight: 600; }
+  input[type="range"] { width: 90px; accent-color: #ffd94d; }
+  .stats { margin-left: auto; font-size: 12px; color: #9fb2c3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #stage { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 0; background: #1d2733; }
+  #game { height: 100%; width: auto; max-width: 100%; display: block; touch-action: none; background: #bfe6f7; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="toolbar"></div>
+  <div id="stage"><canvas id="game" width="1280" height="800" aria-label="Beamworks: build with beams, planks, balls, wheels and ropes, then test your construction"></canvas></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
